@@ -1,0 +1,5 @@
+- [ホーム](Home)
+- [初回起動とインストール](Getting-Started)
+- [日本語入力と画面](Japanese-Input)
+- [AIチャット](AI-Chat)
+- [ソースコードとドキュメント](https://github.com/Reimu0929/TXEdit)
