@@ -1,6 +1,12 @@
 # AIチャット
 
-AI有効版を用意し、`txedit --setup` でOpenAI互換APIのベースURL、モデル名、APIキー用の環境変数名を設定します。APIキー本体はTXEdit起動前に環境変数で渡します。[設定例](https://github.com/Reimu0929/TXEdit/blob/main/USAGE.md#aiチャット)
+## 最初に設定する
+
+1. AI有効版で `~/.local/bin/txedit --setup` を実行し、`3`（AIのみ）を選びます。日本語入力も同時に設定する場合は `1` を選びます。
+2. OpenAI互換APIのベースURL、モデル名、APIキーを渡す環境変数名を入力します。[設定の変更と保存場所](Settings)
+3. キーを環境変数で渡してTXEditを起動します。毎回入力する方法と保存する方法があります。[APIキーの設定と保存](API-Key)
+
+## 操作
 
 | キー | 操作 |
 | --- | --- |

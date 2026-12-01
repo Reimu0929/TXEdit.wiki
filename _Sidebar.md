@@ -2,4 +2,6 @@
 - [初回起動とインストール](Getting-Started)
 - [日本語入力と画面](Japanese-Input)
 - [AIチャット](AI-Chat)
+- [設定の変更と保存場所](Settings)
+- [APIキーの設定と保存](API-Key)
 - [ソースコードとドキュメント](https://github.com/Reimu0929/TXEdit)
