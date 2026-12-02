@@ -3,6 +3,7 @@
 TXEditは、旧世代のPCで日本語の文章を書くためのテキストエディターです。基準機は FMV-BIBLO LOOX P70R（Debian 12 i386）です。
 
 - [初回起動とインストール](Getting-Started)
+- [文書の保存と作業フォルダー](Documents)
 - [日本語入力と画面](Japanese-Input)
 - [AIチャット](AI-Chat)
 - [設定の変更と保存場所](Settings)

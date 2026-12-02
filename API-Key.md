@@ -2,7 +2,7 @@
 
 先にAI有効版の `--setup` で接続先とモデル名を設定します。以下は `api_key_env=TXEDIT_API_KEY` の例です。別の環境変数名を設定した場合は、例の `TXEDIT_API_KEY` をすべてその名前に置き換えてください。[設定ファイルの詳細](Settings)
 
-## 今回の起動だけ使う
+## 現在の端末で使う
 
 LOOXのBashで、まず次の1行だけを実行します。
 
@@ -23,7 +23,7 @@ else
 fi
 ```
 
-環境変数はそのシェルとそこから起動したプロセスに渡ります。別の端末に移る場合や、再起動後も使う場合は、次の保存方法を使います。
+SSHで起動する場合は、上の `--drm-rgb565` を `--terminal` に置き換えます。環境変数はそのシェルとそこから起動したプロセスに渡ります。別の端末に移る場合や、再起動後も使う場合は、次の保存方法を使います。
 
 ## 再起動後も使う
 
@@ -58,13 +58,32 @@ fi
        if [[ -z $api_key && -r $key_file ]]; then
            api_key=$(<"$key_file")
        fi
-       TXEDIT_API_KEY="$api_key" "$HOME/.local/bin/txedit" --drm-rgb565 "$@"
+       if [[ ${1:-} != --terminal ]]; then
+           set -- --drm-rgb565 "$@"
+       fi
+       TXEDIT_API_KEY="$api_key" "$HOME/.local/bin/txedit" "$@"
    }
    ```
 
-4. `source ~/.bashrc` を実行し、`tx` で起動します。`tx` で新規文書または復旧文書を開き、`tx ~/memo.txt` でファイルを指定できます。キーファイルがなくても編集はできます。
+4. `source ~/.bashrc` を実行し、物理コンソールでは `tx`、SSHでは `tx --terminal` で起動します。`tx` で新規文書または復旧文書を開き、`tx ~/memo.txt` でファイルを指定できます。キーファイルがなくても編集はできます。
 
 キーファイルの場所は通常 `~/.config/txedit/api-key` です。この例では `tx` 関数がファイルを読み込みます。`~/.local/bin/txedit` を直接実行する場合は、環境変数を渡してください。
+
+## 別のログインから保存を確認する
+
+`source ~/.bashrc` で定義されるのは `tx` 関数です。APIキーは `tx` の実行時に読み込まれるため、別のログインで `TXEDIT_API_KEY` が空でも、保存済みのキーは使えます。同じユーザーでログインし、次のようにキー本体を表示せず確認できます。
+
+```bash
+key_file="${XDG_CONFIG_HOME:-$HOME/.config}/txedit/api-key"
+if [[ -r "$key_file" && -s "$key_file" ]]; then
+    echo '保存済み'
+else
+    echo 'キーファイルが空、または読み取れません'
+fi
+type -t tx
+```
+
+`保存済み` と `function` が出たら、`tx` で保存済みのキーを使えます。`function` が出ない場合は `~/.bashrc` の関数を確認し、`source ~/.bashrc` を実行します。
 
 ## キーを差し替える・確認する
 
