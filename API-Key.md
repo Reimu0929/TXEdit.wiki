@@ -1,6 +1,6 @@
 # APIキーの設定と保存
 
-先にAI有効版の `--setup` で接続先とモデル名を設定します。以下は `api_key_env=TXEDIT_API_KEY` の例です。別の環境変数名を設定した場合は、例の `TXEDIT_API_KEY` をすべてその名前に置き換えてください。[設定ファイルの詳細](Settings)
+先にAI有効版の `--config` または `--setup` で接続先とモデル名を設定します。以下は `api_key_env=TXEDIT_API_KEY` の例です。別の環境変数名を設定した場合は、例の `TXEDIT_API_KEY` をすべてその名前に置き換えてください。[設定ファイルの詳細](Settings)
 
 ## 現在の端末で使う
 

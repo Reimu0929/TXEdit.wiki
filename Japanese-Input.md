@@ -7,5 +7,6 @@ RGB565モードで起動すると、TXEditは同じセッションD-Bus上のFci
 - 半角／全角またはCtrl+Kで入力方式を切り替えます。画面右上は英数が `A`、Mozcが `あ` です。
 - US配列の場合は起動時に `--us` を指定します。
 - 実機でSDL KMSDRM経路が暗転する場合は `--drm-rgb565` を使います。
+- 複数チャット対応版では、AIペインを開いた状態でも、変換候補は左の編集ペインで入力行を避けて表示されます。
 
 変換とVT復帰の確認手順は [ビルドと検証](https://github.com/Reimu0929/TXEdit/blob/main/IMPLEMENTATION.md#実機の初期設定とmozcの確認) にあります。

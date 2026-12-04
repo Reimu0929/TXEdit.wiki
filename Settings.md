@@ -2,7 +2,15 @@
 
 ## 設定メニューから変更する
 
-TXEditを終了して、端末で設定メニューを開きます。
+TXEditを終了し、対応版では端末から次の設定画面を開きます。上下キーで項目を選び、Enterで変更、F2で保存します。
+
+```sh
+~/.local/bin/txedit --config
+```
+
+AIの接続設定、フォント、編集ショートカット、IME、SysCtrlのVTを設定できます。AI欄はAI有効版で表示されます。保存済みチャットは会話ごとのモデルを使います。[AIチャットの保存と再開](AI-Chat)
+
+初回セットアップを行う場合は、端末で次を実行します。
 
 ```sh
 ~/.local/bin/txedit --setup
@@ -53,9 +61,10 @@ APIキー本体は環境変数で渡します。端末での入力と保存方�
 
 | 内容 | 既定の場所 |
 | --- | --- |
-| AIの接続設定 | `~/.config/txedit/config.ini` |
-| 表示設定、最近使ったファイル | `~/.local/state/txedit/state.ini` |
-| 会話履歴 | `~/.local/state/txedit/chat.json`、`chat-*.json` |
+| AIの接続設定、フォント、キー設定、入力設定 | `~/.config/txedit/config.ini` |
+| 最近使ったファイルなどの作業状態 | `~/.local/state/txedit/state.ini` |
+| 複数チャット対応版の会話履歴 | `~/.TXEdit/chat-*.json` |
+| 旧版の会話履歴（取り込み元） | `~/.local/state/txedit/chat.json`、`chat-*.json` |
 | 未保存文書の復旧データ | `~/.local/state/txedit/recovery` |
 
-`XDG_STATE_HOME` を指定している場合は、そのディレクトリ内の `txedit/` に履歴や復旧データが保存されます。
+`XDG_STATE_HOME` を指定している場合は、そのディレクトリ内の `txedit/` が作業状態・復旧データ・旧版の会話履歴の参照先になります。複数チャット対応版の会話履歴の保存先は `~/.TXEdit` です。
